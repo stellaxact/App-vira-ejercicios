@@ -12,9 +12,9 @@ class VyroDesign {
   // └─────────────────────────────────────────────────────────────────────────┘
   static const Color vyroGreen = Color(0xFF35D39A); // Verde energético VYRO
   static const Color vyroGreenDark = Color(0xFF20B881);
-  static const Color vyroBlack = Color(0xFF101412); // Fondo oscuro profundo
-  static const Color vyroDarkSurface = Color(0xFF171D1A);
-  static const Color vyroCardDark = Color(0xFF202824);
+  static const Color vyroBlack = Color(0xFF171C2E); // Fondo oscuro profundo
+  static const Color vyroDarkSurface = Color(0xFF1E2438);
+  static const Color vyroCardDark = Color(0xFF272E46);
   static const Color vyroWhite = Color(0xFFFFFFFF);
   static const Color vyroGray = Color(0xFF8E8E93);
   static const Color vyroGrayLight = Color(0xFF55555E);

@@ -4,11 +4,19 @@ import '../theme/design_system.dart';
 class AppTheme {
   AppTheme._();
 
+  static bool _isBright(Color c) =>
+      ThemeData.estimateBrightnessForColor(c) == Brightness.light;
+
   static ThemeData light(Color seed) {
+    // Los acentos claros se oscurecen para que se lean sobre blanco.
+    final primary = _isBright(seed)
+        ? Color.lerp(seed, Colors.black, 0.4)!
+        : seed;
     final scheme = ColorScheme.fromSeed(
       seedColor: seed,
       brightness: Brightness.light,
-      primary: seed,
+      primary: primary,
+      onPrimary: Colors.white,
     );
     return _build(scheme, Brightness.light, const Color(0xFFF5F7FA));
   }
@@ -19,6 +27,7 @@ class AppTheme {
       brightness: Brightness.dark,
       surface: VyroDesign.vyroDarkSurface,
       primary: seed,
+      onPrimary: _isBright(seed) ? VyroDesign.vyroBlack : Colors.white,
     );
     return _build(scheme, Brightness.dark, VyroDesign.vyroBlack);
   }
@@ -54,7 +63,7 @@ class AppTheme {
           borderRadius: BorderRadius.circular(VyroDesign.radiusLg),
           side: BorderSide(
             color: scheme.outlineVariant.withValues(
-              alpha: brightness == Brightness.dark ? 0.3 : 0.1,
+              alpha: brightness == Brightness.dark ? 0.3 : 0.45,
             ),
           ),
         ),
@@ -96,9 +105,7 @@ class AppTheme {
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           minimumSize: const Size.fromHeight(56),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(VyroDesign.radiusMd),
-          ),
+          shape: const StadiumBorder(),
           textStyle: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
           elevation: 1,
           shadowColor: scheme.primary.withValues(alpha: 0.22),
@@ -107,9 +114,7 @@ class AppTheme {
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           minimumSize: const Size.fromHeight(56),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(VyroDesign.radiusMd),
-          ),
+          shape: const StadiumBorder(),
           side: BorderSide(color: scheme.primary),
           overlayColor: scheme.primary.withValues(alpha: 0.08),
           textStyle: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
@@ -135,7 +140,7 @@ class AppTheme {
         height: 76,
         elevation: 0,
         backgroundColor: brightness == Brightness.dark
-            ? const Color(0xFF141416)
+            ? VyroDesign.vyroDarkSurface
             : Colors.white,
         indicatorColor: scheme.primaryContainer,
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
@@ -174,6 +179,18 @@ class AppTheme {
           return scheme.surfaceContainerHighest.withValues(alpha: 0.5);
         }),
       ),
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: scheme.primary,
+        linearTrackColor: scheme.primary.withValues(alpha: 0.15),
+        circularTrackColor: scheme.primary.withValues(alpha: 0.15),
+      ),
+      chipTheme: const ChipThemeData(shape: StadiumBorder()),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(VyroDesign.radiusMd),
+        ),
+      ),
       dividerTheme: DividerThemeData(
         color: scheme.outlineVariant.withValues(
           alpha: brightness == Brightness.dark ? 0.3 : 0.15,
@@ -210,7 +227,9 @@ class AppTheme {
         ),
       ),
       tabBarTheme: TabBarThemeData(
-        labelColor: scheme.primary,
+        labelColor: scheme.onPrimary,
+        indicatorSize: TabBarIndicatorSize.tab,
+        dividerColor: Colors.transparent,
         unselectedLabelColor: scheme.onSurfaceVariant,
         indicator: BoxDecoration(
           gradient: LinearGradient(

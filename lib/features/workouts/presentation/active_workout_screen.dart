@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/exercise_animation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/services.dart';
 
@@ -506,11 +507,16 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen>
                   ),
                   child: KeyedSubtree(
                     key: ValueKey(current.exerciseId),
-                    child: _buildCurrentExerciseCard(
-                      context,
-                      colorScheme,
-                      current,
-                      nextSet,
+                    child: Column(
+                      children: [
+                        ExerciseAnimation(exerciseId: current.exerciseId),
+                        _buildCurrentExerciseCard(
+                          context,
+                          colorScheme,
+                          current,
+                          nextSet,
+                        ),
+                      ],
                     ),
                   ),
                 ),

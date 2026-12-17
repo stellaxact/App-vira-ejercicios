@@ -37,7 +37,11 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.drag(find.byType(CustomScrollView), const Offset(0, -500));
+    await tester.scrollUntilVisible(
+      find.text('Iniciar rutina'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.text('Iniciar rutina'));
     await tester.pump();

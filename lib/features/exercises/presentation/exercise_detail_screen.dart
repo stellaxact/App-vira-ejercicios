@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/exercise_animation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/design_system.dart';
@@ -152,6 +153,10 @@ class ExerciseDetailScreen extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+                  child: ExerciseAnimation(exerciseId: exercise.id),
+                ),
                 // Músculos secundarios
                 VyroSectionHeader(
                   title: 'Músculos trabajados',

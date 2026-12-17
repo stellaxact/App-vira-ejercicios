@@ -25,7 +25,7 @@ void main() {
     await tester.pump();
 
     final completeButton = find.text('Completar serie');
-    await tester.drag(find.byType(ListView), const Offset(0, -500));
+    await tester.drag(find.byType(ListView), const Offset(0, -736));
     await tester.pump();
     await tester.tap(completeButton);
     await tester.pump();

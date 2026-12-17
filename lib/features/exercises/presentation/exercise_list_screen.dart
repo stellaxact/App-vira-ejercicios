@@ -33,7 +33,9 @@ class FavoriteExercisesNotifier extends StateNotifier<Set<String>> {
 }
 
 class ExerciseListScreen extends ConsumerStatefulWidget {
-  const ExerciseListScreen({super.key});
+  const ExerciseListScreen({super.key, this.initialMuscle = 'Todos'});
+
+  final String initialMuscle;
 
   @override
   ConsumerState<ExerciseListScreen> createState() => _ExerciseListScreenState();
@@ -41,7 +43,7 @@ class ExerciseListScreen extends ConsumerStatefulWidget {
 
 class _ExerciseListScreenState extends ConsumerState<ExerciseListScreen> {
   String _query = '';
-  String _muscle = 'Todos';
+  late String _muscle = widget.initialMuscle;
   String _equipment = 'Todos';
   String _difficulty = 'Todos';
 

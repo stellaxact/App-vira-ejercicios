@@ -42,5 +42,13 @@ final xpProvider = Provider<int>((ref) {
 final streakProvider = Provider<int>((ref) {
   final store = ref.watch(localStoreProvider);
   ref.watch(workoutHistoryProvider);
+  // La racha solo sigue viva si hubo actividad hoy o ayer.
+  String key(DateTime d) => '${d.year}-${d.month}-${d.day}';
+  final now = DateTime.now();
+  final last = store.readString(LocalStore.kLastActiveDate);
+  if (last != key(now) &&
+      last != key(now.subtract(const Duration(days: 1)))) {
+    return 0;
+  }
   return store.readInt(LocalStore.kStreak, 0);
 });

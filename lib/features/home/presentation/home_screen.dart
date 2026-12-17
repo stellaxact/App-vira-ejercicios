@@ -11,6 +11,7 @@ import '../../workouts/presentation/active_workout_screen.dart';
 import '../../nutrition/data/nutrition_provider.dart';
 import '../../profile/data/profile_provider.dart';
 import '../../workouts/data/workout_history_provider.dart';
+import 'plan_widgets.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -112,7 +113,9 @@ class HomeScreen extends ConsumerWidget {
                                 children: [
                                   Text(
                                     'Hola${firstName.isEmpty ? '' : ' $firstName'}',
-                                    style: context.hero.copyWith(
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: context.displayLarge.copyWith(
                                       color: colors.onSurface,
                                     ),
                                   ),
@@ -256,7 +259,7 @@ class HomeScreen extends ConsumerWidget {
                                       label: const [
                                         'L',
                                         'M',
-                                        'M',
+                                        'X',
                                         'J',
                                         'V',
                                         'S',
@@ -303,6 +306,25 @@ class HomeScreen extends ConsumerWidget {
                 ),
                 const SliverPadding(
                   padding: EdgeInsets.only(bottom: VyroDesign.spaceXl),
+                ),
+
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
+                    child: Column(
+                      children: [
+                        TodayCard(routine: recommendedRoutine),
+                        const SizedBox(height: 24),
+                        WeekPlanSection(
+                          done: sessions.length,
+                          perWeek: weeklyGoal.toInt(),
+                          first: recommendedRoutine,
+                        ),
+                        const SizedBox(height: 24),
+                        const TargetZoneSection(),
+                      ],
+                    ),
+                  ),
                 ),
 
                 // Agua (destacada)
