@@ -74,10 +74,6 @@ class GuidedWorkoutView extends StatelessWidget {
     final progress = totalSets == 0
         ? 0.0
         : (doneSets / totalSets).clamp(0.0, 1.0);
-    debugPrint(
-      'GUIDED ex=$exerciseId nombre=$exerciseName reps=$reps timed=$timed '
-      'finished=$finished resting=$resting pantalla=${MediaQuery.sizeOf(context)}',
-    );
     return Scaffold(
       appBar: AppBar(
         title: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
@@ -203,11 +199,14 @@ class GuidedWorkoutView extends StatelessWidget {
                               children: [
                                 ClipRRect(
                                   borderRadius: BorderRadius.circular(22),
-                                  child: ColoredBox(
-                                    color: Colors.white,
-                                    child: ExerciseAnimation(
-                                      exerciseId: exerciseId,
-                                      imageUrl: imageUrl,
+                                  child: SizedBox(
+                                    height: 120,
+                                    child: ColoredBox(
+                                      color: Colors.white,
+                                      child: ExerciseAnimation(
+                                        exerciseId: exerciseId,
+                                        imageUrl: imageUrl,
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -283,6 +282,18 @@ class GuidedWorkoutView extends StatelessWidget {
                                       height: 1.1,
                                     ),
                                   ),
+                                TextButton.icon(
+                                  onPressed: onEdit,
+                                  icon: const Icon(
+                                    Icons.tune_rounded,
+                                    size: 18,
+                                  ),
+                                  label: Text(
+                                    weight == null
+                                        ? 'Ajustar serie'
+                                        : 'Ajustar · $weight kg',
+                                  ),
+                                ),
                                 const SizedBox(height: 12),
                                 Card(
                                   color: colors.primaryContainer.withValues(
@@ -402,18 +413,6 @@ class GuidedWorkoutView extends StatelessWidget {
                                         ],
                                       ],
                                     ),
-                                  ),
-                                ),
-                                TextButton.icon(
-                                  onPressed: onEdit,
-                                  icon: const Icon(
-                                    Icons.tune_rounded,
-                                    size: 18,
-                                  ),
-                                  label: Text(
-                                    weight == null
-                                        ? 'Ajustar serie'
-                                        : 'Ajustar · $weight kg',
                                   ),
                                 ),
                                 if (nextName.isNotEmpty)

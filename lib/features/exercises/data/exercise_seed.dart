@@ -1,8 +1,8 @@
 import '../../../shared/models/exercise.dart';
 
 /// Catálogo base local de ejercicios (semilla).
-/// Cada ejercicio tiene imagen real de Unsplash relacionada con el grupo muscular
-/// y un video demostrativo (URL de ejemplo; reemplazar con contenido propio licenciado).
+/// Cada ejercicio tiene imagen de free-exercise-db (dominio público) y un video
+/// demostrativo (URL de ejemplo; reemplazar con contenido propio licenciado).
 final List<Exercise> kExerciseSeed = List.unmodifiable([
   Exercise(
     id: 'pushup',
@@ -27,7 +27,7 @@ final List<Exercise> kExerciseSeed = List.unmodifiable([
     tips: ['Aprieta glúteos y abdomen.', 'Mira ligeramente al frente.'],
     breathing: 'Inhala al bajar, exhala al subir.',
     imageUrl:
-        'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1200&q=80',
+        'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg',
     videoUrl: 'https://www.youtube.com/watch?v=IZyxjWYJSEt',
   ),
   Exercise(
@@ -54,7 +54,7 @@ final List<Exercise> kExerciseSeed = List.unmodifiable([
     tips: ['Escápulas retraídas.', 'Pies apoyados en el suelo.'],
     breathing: 'Inhala al bajar, exhala al empujar.',
     imageUrl:
-        'https://images.unsplash.com/photo-1532425765773-92859694539c?auto=format&fit=crop&w=1200&q=80',
+        'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Bench_Press_-_Medium_Grip/0.jpg',
     videoUrl: null,
   ),
   Exercise(
@@ -78,7 +78,7 @@ final List<Exercise> kExerciseSeed = List.unmodifiable([
     tips: ['Controla la bajada.', 'Mantén los hombros atrás.'],
     breathing: 'Inhala al bajar, exhala al subir.',
     imageUrl:
-        'https://images.unsplash.com/photo-1574678277350-a0217363f912?auto=format&fit=crop&w=1200&q=80',
+        'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg',
     videoUrl: null,
   ),
   Exercise(
@@ -99,7 +99,7 @@ final List<Exercise> kExerciseSeed = List.unmodifiable([
     tips: ['Cuanto más alta la superficie, más fácil.'],
     breathing: 'Inhala al bajar, exhala al subir.',
     imageUrl:
-        'https://images.unsplash.com/photo-1598942657187-3e0f939ec19f?auto=format&fit=crop&w=1200&q=80',
+        'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Push-Up/0.jpg',
     videoUrl: null,
   ),
   Exercise(
@@ -125,7 +125,7 @@ final List<Exercise> kExerciseSeed = List.unmodifiable([
     tips: ['Inicia el movimiento con la espalda.'],
     breathing: 'Exhala al subir, inhala al bajar.',
     imageUrl:
-        'https://images.unsplash.com/photo-1574592613686-221e539e8f2e?auto=format&fit=crop&w=1200&q=80',
+        'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pullups/0.jpg',
     videoUrl: null,
   ),
   Exercise(
@@ -146,7 +146,7 @@ final List<Exercise> kExerciseSeed = List.unmodifiable([
     tips: ['Espalda neutra.', 'Lleva el codo atrás.'],
     breathing: 'Exhala al tirar, inhala al bajar.',
     imageUrl:
-        'https://images.unsplash.com/photo-1581009146145-5ef4905fbcb2?auto=format&fit=crop&w=1200&q=80',
+        'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/0.jpg',
     videoUrl: null,
   ),
   Exercise(
@@ -167,7 +167,7 @@ final List<Exercise> kExerciseSeed = List.unmodifiable([
     tips: ['Pecho arriba, hombros abajo.'],
     breathing: 'Exhala al bajar la barra, inhala al subir.',
     imageUrl:
-        'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80',
+        'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wide-Grip_Lat_Pulldown/0.jpg',
     videoUrl: null,
   ),
   Exercise(
@@ -188,7 +188,7 @@ final List<Exercise> kExerciseSeed = List.unmodifiable([
     tips: ['Movimiento controlado.'],
     breathing: 'Exhala al subir, inhala al bajar.',
     imageUrl:
-        'https://images.unsplash.com/photo-1544367567-0f2dde645a6c?auto=format&fit=crop&w=1200&q=80',
+        'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Superman/0.jpg',
     videoUrl: null,
   ),
   Exercise(
@@ -209,7 +209,7 @@ final List<Exercise> kExerciseSeed = List.unmodifiable([
     tips: ['Abdomen firme.', 'Codos ligeramente al frente.'],
     breathing: 'Exhala al subir, inhala al bajar.',
     imageUrl:
-        'https://images.unsplash.com/photo-1526836147079-82974e963e06?auto=format&fit=crop&w=1200&q=80',
+        'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Shoulder_Press/0.jpg',
     videoUrl: null,
   ),
   Exercise(
@@ -230,7 +230,7 @@ final List<Exercise> kExerciseSeed = List.unmodifiable([
     tips: ['Codos ligeramente flexionados.'],
     breathing: 'Exhala al subir, inhala al bajar.',
     imageUrl:
-        'https://images.unsplash.com/photo-1534078977847-985e2706264c?auto=format&fit=crop&w=1200&q=80',
+        'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Side_Lateral_Raise/0.jpg',
     videoUrl: null,
   ),
   Exercise(
@@ -251,7 +251,7 @@ final List<Exercise> kExerciseSeed = List.unmodifiable([
     tips: ['Codos pegados al torso.'],
     breathing: 'Exhala al subir, inhala al bajar.',
     imageUrl:
-        'https://images.unsplash.com/photo-1529675218671-9c692711fb30?auto=format&fit=crop&w=1200&q=80',
+        'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Biceps_Curl/0.jpg',
     videoUrl: null,
   ),
   Exercise(
@@ -272,7 +272,7 @@ final List<Exercise> kExerciseSeed = List.unmodifiable([
     tips: ['Movimiento lento.'],
     breathing: 'Exhala al subir, inhala al bajar.',
     imageUrl:
-        'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80',
+        'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/0.jpg',
     videoUrl: null,
   ),
   Exercise(
@@ -293,7 +293,7 @@ final List<Exercise> kExerciseSeed = List.unmodifiable([
     tips: ['Codos hacia atrás.'],
     breathing: 'Inhala al bajar, exhala al subir.',
     imageUrl:
-        'https://images.unsplash.com/photo-1571019614302-59f3706c743d?auto=format&fit=crop&w=1200&q=80',
+        'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bench_Dips/0.jpg',
     videoUrl: null,
   ),
   Exercise(
@@ -314,7 +314,7 @@ final List<Exercise> kExerciseSeed = List.unmodifiable([
     tips: ['Hombros quietos.'],
     breathing: 'Exhala al bajar, inhala al subir.',
     imageUrl:
-        'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80',
+        'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/0.jpg',
     videoUrl: null,
   ),
   Exercise(
@@ -340,7 +340,7 @@ final List<Exercise> kExerciseSeed = List.unmodifiable([
     tips: ['Rodillas siguen la punta de los pies.'],
     breathing: 'Inhala al bajar, exhala al subir.',
     imageUrl:
-        'https://images.unsplash.com/photo-1517839672317-d75b9bfa98fd?auto=format&fit=crop&w=1200&q=80',
+        'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bodyweight_Squat/0.jpg',
     videoUrl: 'https://www.youtube.com/watch?v=aclLbOV9G_8',
   ),
   Exercise(
@@ -361,7 +361,7 @@ final List<Exercise> kExerciseSeed = List.unmodifiable([
     tips: ['Pecho alto.'],
     breathing: 'Inhala al bajar, exhala al subir.',
     imageUrl:
-        'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80',
+        'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Goblet_Squat/0.jpg',
     videoUrl: null,
   ),
   Exercise(
@@ -385,7 +385,7 @@ final List<Exercise> kExerciseSeed = List.unmodifiable([
     tips: ['Paso firme y controlado.'],
     breathing: 'Inhala al bajar, exhala al subir.',
     imageUrl:
-        'https://images.unsplash.com/photo-1571019613239-2c1a3a9b8c9c?auto=format&fit=crop&w=1200&q=80',
+        'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bodyweight_Walking_Lunge/0.jpg',
     videoUrl: null,
   ),
   Exercise(
@@ -407,7 +407,7 @@ final List<Exercise> kExerciseSeed = List.unmodifiable([
     tips: ['Rodillas semi flexionadas.'],
     breathing: 'Inhala al bajar, exhala al subir.',
     imageUrl:
-        'https://images.unsplash.com/photo-1576199683778-7b5199369659?auto=format&fit=crop&w=1200&q=80',
+        'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Romanian_Deadlift/0.jpg',
     videoUrl: null,
   ),
   Exercise(
@@ -429,7 +429,7 @@ final List<Exercise> kExerciseSeed = List.unmodifiable([
     tips: ['Empuja con talones.'],
     breathing: 'Exhala al subir, inhala al bajar.',
     imageUrl:
-        'https://images.unsplash.com/photo-1544367567-0f2dde645a6c?auto=format&fit=crop&w=1200&q=80',
+        'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butt_Lift_Bridge/0.jpg',
     videoUrl: null,
   ),
   Exercise(
@@ -451,7 +451,7 @@ final List<Exercise> kExerciseSeed = List.unmodifiable([
     tips: ['Barbilla ligeramente recogida.'],
     breathing: 'Exhala al subir, inhala al bajar.',
     imageUrl:
-        'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80',
+        'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Hip_Thrust/0.jpg',
     videoUrl: null,
   ),
   Exercise(
@@ -468,7 +468,7 @@ final List<Exercise> kExerciseSeed = List.unmodifiable([
     tips: ['Hazlo en un escalón para más rango.'],
     breathing: 'Exhala al subir, inhala al bajar.',
     imageUrl:
-        'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80',
+        'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Calf_Raises/0.jpg',
     videoUrl: null,
   ),
   Exercise(
@@ -489,7 +489,7 @@ final List<Exercise> kExerciseSeed = List.unmodifiable([
     tips: ['Mira al techo.', 'Contrae abdomen.'],
     breathing: 'Exhala al subir, inhala al bajar.',
     imageUrl:
-        'https://images.unsplash.com/photo-1526504100266-427e4293d66b?auto=format&fit=crop&w=1200&q=80',
+        'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Crunches/0.jpg',
     videoUrl: null,
   ),
   Exercise(
@@ -510,7 +510,7 @@ final List<Exercise> kExerciseSeed = List.unmodifiable([
     tips: ['Aprieta abdomen y glúteos.'],
     breathing: 'Respira de forma constante.',
     imageUrl:
-        'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80',
+        'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg',
     videoUrl: null,
   ),
   Exercise(
@@ -531,7 +531,7 @@ final List<Exercise> kExerciseSeed = List.unmodifiable([
     tips: ['Gira con el torso.'],
     breathing: 'Exhala en cada giro.',
     imageUrl:
-        'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80',
+        'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Russian_Twist/0.jpg',
     videoUrl: null,
   ),
   Exercise(
@@ -552,7 +552,7 @@ final List<Exercise> kExerciseSeed = List.unmodifiable([
     tips: ['Mantén el core firme.'],
     breathing: 'Respira de forma rítmica.',
     imageUrl:
-        'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80',
+        'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Mountain_Climbers/0.jpg',
     videoUrl: null,
   ),
   Exercise(
@@ -572,8 +572,7 @@ final List<Exercise> kExerciseSeed = List.unmodifiable([
     commonMistakes: ['Aterrizar fuerte.', 'No coordinar brazos.'],
     tips: ['Aterriza suave.'],
     breathing: 'Respira de forma rítmica.',
-    imageUrl:
-        'https://images.unsplash.com/photo-1526566461883-ab81873605ec?auto=format&fit=crop&w=1200&q=80',
+    imageUrl: null,
     videoUrl: null,
   ),
   Exercise(
@@ -594,8 +593,7 @@ final List<Exercise> kExerciseSeed = List.unmodifiable([
     commonMistakes: ['Mala postura en plancha.', 'Hacerlo sin control.'],
     tips: ['Modifica quitando salto si eres principiante.'],
     breathing: 'Respira de forma rítmica.',
-    imageUrl:
-        'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80',
+    imageUrl: null,
     videoUrl: null,
   ),
   Exercise(
@@ -615,8 +613,7 @@ final List<Exercise> kExerciseSeed = List.unmodifiable([
     commonMistakes: ['Inclinarse atrás.', 'Poco rango.'],
     tips: ['Ritmo constante.'],
     breathing: 'Respira de forma rítmica.',
-    imageUrl:
-        'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80',
+    imageUrl: null,
     videoUrl: null,
   ),
   Exercise(
@@ -638,7 +635,7 @@ final List<Exercise> kExerciseSeed = List.unmodifiable([
     tips: ['Barra pegada al cuerpo.', 'Activa dorsales.'],
     breathing: 'Inhala antes de subir, exhala arriba.',
     imageUrl:
-        'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80',
+        'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/0.jpg',
     videoUrl: null,
   ),
   Exercise(
@@ -659,7 +656,7 @@ final List<Exercise> kExerciseSeed = List.unmodifiable([
     tips: ['Tronco firme.'],
     breathing: 'Exhala al tirar, inhala al bajar.',
     imageUrl:
-        'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80',
+        'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/0.jpg',
     videoUrl: null,
   ),
   Exercise(
@@ -680,7 +677,7 @@ final List<Exercise> kExerciseSeed = List.unmodifiable([
     tips: ['Rango cómodo.'],
     breathing: 'Inhala al bajar, exhala al empujar.',
     imageUrl:
-        'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80',
+        'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Press/0.jpg',
     videoUrl: null,
   ),
   Exercise(
@@ -701,7 +698,7 @@ final List<Exercise> kExerciseSeed = List.unmodifiable([
     tips: ['Escápulas atrás.'],
     breathing: 'Exhala al abrir, inhala al cerrar.',
     imageUrl:
-        'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80',
+        'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Band_Pull_Apart/0.jpg',
     videoUrl: null,
   ),
   Exercise(
@@ -722,7 +719,7 @@ final List<Exercise> kExerciseSeed = List.unmodifiable([
     tips: ['Empuja rodillas ligeramente hacia afuera.'],
     breathing: 'Inhala al bajar, exhala al subir.',
     imageUrl:
-        'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80',
+        'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Squats_-_With_Bands/0.jpg',
     videoUrl: null,
   ),
   Exercise(
@@ -743,7 +740,7 @@ final List<Exercise> kExerciseSeed = List.unmodifiable([
     tips: ['Estira suave y constante.'],
     breathing: 'Respira lento y profundo.',
     imageUrl:
-        'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80',
+        'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hamstring_Stretch/0.jpg',
     videoUrl: null,
   ),
   Exercise(
@@ -764,7 +761,7 @@ final List<Exercise> kExerciseSeed = List.unmodifiable([
     tips: ['Rango cómodo.'],
     breathing: 'Inhala al arquear, exhala al redondear.',
     imageUrl:
-        'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80',
+        'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cat_Stretch/0.jpg',
     videoUrl: null,
   ),
   Exercise(

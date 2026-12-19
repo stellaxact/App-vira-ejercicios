@@ -93,7 +93,8 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen>
         instructions: ex?.instructions ?? const [],
         tips: ex?.tips ?? const [],
         breathing: ex?.breathing ?? '',
-        imageUrl: ex?.imageUrl,
+        imageUrl:
+            ex == null ? null : exerciseImageUrl(ex.id, ex.imageUrl ?? ''),
         videoUrl: ex?.videoUrl,
         targetSets: re.sets,
         targetReps: re.reps,

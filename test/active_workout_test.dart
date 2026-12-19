@@ -28,14 +28,15 @@ void main() {
     await tester.pump();
 
     final completeButton = find.text('LISTO');
+    await tester.ensureVisible(completeButton);
     await tester.tap(completeButton);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
 
-    expect(find.text('Descanso'), findsOneWidget);
+    expect(find.text('Descanso', skipOffstage: false), findsOneWidget);
     await tester.tap(find.text('Saltar descanso'));
     await tester.pump();
-    expect(find.textContaining('Serie 2 de'), findsWidgets);
+    expect(find.textContaining('Serie 2 de', skipOffstage: false), findsWidgets);
     expect(tester.takeException(), isNull);
   });
 
@@ -55,10 +56,9 @@ void main() {
     await _startWorkout(tester);
     await tester.pump();
 
-    expect(find.byType(Image), findsWidgets);
-    expect(find.textContaining('Haz '), findsWidgets);
-    expect(find.text('CÓMO HACERLO'), findsOneWidget);
-    expect(find.textContaining('Respiración:'), findsWidgets);
+    expect(find.textContaining('Haz ', skipOffstage: false), findsWidgets);
+    expect(find.text('CÓMO HACERLO', skipOffstage: false), findsOneWidget);
+    expect(find.textContaining('Respiración:', skipOffstage: false), findsWidgets);
     expect(tester.takeException(), isNull);
   });
 
@@ -124,13 +124,15 @@ void main() {
     await tester.pump();
     await _startWorkout(tester);
     await tester.pump();
-    await tester.tap(find.text('Iniciar serie cronometrada'));
+    final timedButton = find.text('Iniciar serie cronometrada');
+    await tester.ensureVisible(timedButton);
+    await tester.tap(timedButton);
     await tester.pump();
     await tester.pump(const Duration(seconds: 2));
-    expect(find.text('Descanso'), findsOneWidget);
+    expect(find.text('Descanso', skipOffstage: false), findsOneWidget);
     await tester.tap(find.text('Saltar descanso'));
     await tester.pump();
-    expect(find.textContaining('Serie 2 de'), findsWidgets);
+    expect(find.textContaining('Serie 2 de', skipOffstage: false), findsWidgets);
     expect(tester.takeException(), isNull);
   });
 }

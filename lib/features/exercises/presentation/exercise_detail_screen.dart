@@ -335,20 +335,16 @@ class ExerciseDetailScreen extends ConsumerWidget {
   }
 
   static String _fallbackImageForMuscle(String muscle) {
-    final q = switch (muscle) {
-      'Pecho' => 'bench-press-gym',
-      'Espalda' => 'pullup-back-workout',
-      'Piernas' ||
-      'Cuádriceps' ||
-      'Isquiotibiales' ||
-      'Glúteos' ||
-      'Pantorrillas' => 'squat-leg-workout',
-      'Hombros' => 'shoulder-workout-gym',
-      'Bíceps' || 'Tríceps' => 'arm-workout-dumbbell',
-      'Abdomen' || 'Oblicuos' => 'core-workout-fitness',
-      'Cardio' => 'cardio-running-fitness',
-      _ => 'fitness-training-gym',
+    final id = switch (muscle) {
+      'Pecho' => 'pushup',
+      'Espalda' => 'dumbbell_row',
+      'Piernas' || 'Cuádriceps' || 'Isquiotibiales' || 'Glúteos' || 'Pantorrillas' => 'squat',
+      'Hombros' => 'shoulder_press',
+      'Bíceps' || 'Tríceps' => 'bicep_curl',
+      'Abdomen' || 'Oblicuos' => 'crunch',
+      'Cardio' => 'jumping_jacks',
+      _ => 'pushup',
     };
-    return 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=70&sig=$q';
+    return exercisePhotoUrl(id);
   }
 }
