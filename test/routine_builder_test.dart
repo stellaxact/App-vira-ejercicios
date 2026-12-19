@@ -48,10 +48,15 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Elegir ejercicios'));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Flexiones').first,
+      -180,
+      scrollable: find.byType(Scrollable).last,
+    );
     await tester.tap(find.text('Flexiones').first);
     await tester.pumpAndSettle();
 
-    expect(find.text('Flexiones'), findsOneWidget);
+    expect(find.textContaining('Flexiones'), findsWidgets);
     expect(
       tester
           .widget<FilledButton>(

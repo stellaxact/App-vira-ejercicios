@@ -83,7 +83,7 @@ final List<Exercise> kExerciseSeed = List.unmodifiable([
   ),
   Exercise(
     id: 'incline_pushup',
-    name: 'Flexiones inclinadas',
+    name: 'Flexiones con inclinación (apoyo de brazos)',
     description: 'Variante más accesible de flexiones para principiantes.',
     muscleGroup: 'Pecho',
     secondaryMuscles: ['Tríceps', 'Hombros'],

@@ -5,9 +5,19 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 class AppConfig {
   AppConfig._();
 
-  static String get supabaseUrl => dotenv.env['SUPABASE_URL'] ?? '';
-  static String get supabaseAnonKey => dotenv.env['SUPABASE_ANON_KEY'] ?? '';
-  static String get appEnv => dotenv.env['APP_ENV'] ?? 'development';
+  /// dotenv.env lanza si no se cargó (por ejemplo en pruebas). La app debe
+  /// seguir funcionando en modo local sin credenciales.
+  static Map<String, String> get _env {
+    try {
+      return dotenv.env;
+    } catch (_) {
+      return const <String, String>{};
+    }
+  }
+
+  static String get supabaseUrl => _env['SUPABASE_URL'] ?? '';
+  static String get supabaseAnonKey => _env['SUPABASE_ANON_KEY'] ?? '';
+  static String get appEnv => _env['APP_ENV'] ?? 'development';
 
   static bool get hasSupabaseConfig {
     final url = supabaseUrl;

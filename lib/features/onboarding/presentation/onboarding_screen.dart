@@ -33,7 +33,20 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   @override
   void initState() {
     super.initState();
-    _name.text = ref.read(userProfileProvider).name;
+    final profile = ref.read(userProfileProvider);
+    _name.text = profile.name;
+    _age.text = profile.age?.toString() ?? '';
+    _height.text = profile.heightCm?.toString() ?? '';
+    _weight.text = profile.weightKg?.toString() ?? '';
+    if (_goals.contains(profile.goal)) _goal = profile.goal;
+    if (_levels.contains(profile.level)) _level = profile.level;
+    if (_locations.contains(profile.location)) _location = profile.location;
+    _equipment
+      ..clear()
+      ..addAll(profile.equipment.where(_equipOptions.contains));
+    if (_equipment.isEmpty) _equipment.add('Peso corporal');
+    _days = profile.daysPerWeek.clamp(1, 7);
+    _minutes = profile.minutesPerSession;
   }
 
   final _goals = const [

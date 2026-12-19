@@ -173,7 +173,7 @@ class NutritionScreen extends ConsumerWidget {
             sliver: SliverGrid(
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
-                childAspectRatio: 0.95,
+                mainAxisExtent: 88,
                 crossAxisSpacing: VyroDesign.spaceM,
                 mainAxisSpacing: VyroDesign.spaceM,
               ),
@@ -239,15 +239,9 @@ class NutritionScreen extends ConsumerWidget {
                   ),
                   VyroButton(
                     style: VyroButtonStyle.ghost,
-                    width: 100,
-                    child: const Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(Icons.add, size: 18),
-                        SizedBox(width: VyroDesign.spaceS),
-                        Text('Agregar'),
-                      ],
-                    ),
+                    width: 120,
+                    icon: const Icon(Icons.add, size: 18),
+                    child: const Text('Agregar'),
                     onPressed: () => _showAddMeal(context, ref),
                   ),
                 ],

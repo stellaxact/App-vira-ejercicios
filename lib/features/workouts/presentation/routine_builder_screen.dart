@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../shared/models/workout.dart';
 import '../../../shared/models/exercise.dart';
 import '../../exercises/data/exercise_seed.dart';
+import '../../../shared/widgets/exercise_media.dart';
 import '../data/custom_routines_provider.dart';
 
 class RoutineBuilderScreen extends ConsumerStatefulWidget {
@@ -117,6 +118,8 @@ class _RoutineBuilderScreenState extends ConsumerState<RoutineBuilderScreen> {
     Navigator.of(context).pop();
   }
 
+  int get _totalSets => _items.fold(0, (a, e) => a + e.sets);
+
   int get _estimatedMinutes => _items
       .fold<int>(
         0,
@@ -125,6 +128,14 @@ class _RoutineBuilderScreenState extends ConsumerState<RoutineBuilderScreen> {
             (item.sets * (item.reps * 3 + item.restSeconds) / 60).ceil(),
       )
       .clamp(10, 120);
+
+  String? get _firstExerciseName {
+    if (_items.isEmpty) return null;
+    return kExerciseSeed
+        .where((e) => e.id == _items.first.exerciseId)
+        .firstOrNull
+        ?.name;
+  }
 
   bool get _canSave => _nameCtrl.text.trim().isNotEmpty && _items.isNotEmpty;
 
@@ -149,19 +160,39 @@ class _RoutineBuilderScreenState extends ConsumerState<RoutineBuilderScreen> {
               ),
             ],
           ),
-          child: FilledButton.icon(
-            onPressed: _canSave ? _save : null,
-            icon: const Icon(Icons.check_circle_outline_rounded),
-            label: Text(
-              widget.routine == null ? 'Guardar mi rutina' : 'Guardar cambios',
-            ),
-            style: FilledButton.styleFrom(
-              minimumSize: const Size.fromHeight(56),
-              textStyle: const TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w800,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                _items.isEmpty
+                    ? 'Añade ejercicios para ver tu resumen'
+                    : '${_items.length} ejercicios · $_totalSets series · $_estimatedMinutes min aprox.',
+                style: TextStyle(
+                  color: colors.onSurfaceVariant,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
-            ),
+              const SizedBox(height: 10),
+              FilledButton.icon(
+                onPressed: _canSave ? _save : null,
+                icon: const Icon(Icons.check_circle_outline_rounded),
+                label: Text(
+                  widget.routine == null
+                      ? 'Guardar mi rutina'
+                      : 'Guardar cambios',
+                ),
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size.fromHeight(56),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                  textStyle: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -207,12 +238,22 @@ class _RoutineBuilderScreenState extends ConsumerState<RoutineBuilderScreen> {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        '${_items.length} ejercicios · $_estimatedMinutes min aprox.',
+                        '${_items.length} ejercicios · $_totalSets series · $_estimatedMinutes min',
                         style: const TextStyle(
                           color: Colors.white,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
+                      if (_firstExerciseName != null) ...[
+                        const SizedBox(height: 6),
+                        Text(
+                          'Empiezas con: $_firstExerciseName',
+                          style: const TextStyle(
+                            color: Colors.white70,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
                     ],
                   ),
                 ),
@@ -310,65 +351,127 @@ class _RoutineBuilderScreenState extends ConsumerState<RoutineBuilderScreen> {
   Widget _itemCard(int i) {
     final item = _items[i];
     final ex = kExerciseSeed.where((e) => e.id == item.exerciseId).firstOrNull;
+    final colors = Theme.of(context).colorScheme;
     return Card(
-      margin: const EdgeInsets.only(bottom: 10),
+      margin: const EdgeInsets.only(bottom: 12),
       child: Padding(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(14),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
-                Container(
-                  width: 42,
-                  height: 42,
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.primaryContainer,
-                    borderRadius: BorderRadius.circular(13),
-                  ),
-                  child: Icon(
-                    Icons.fitness_center_rounded,
-                    color: Theme.of(context).colorScheme.primary,
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(14),
+                  child: SizedBox(
+                    width: 62,
+                    height: 62,
+                    child: ex == null
+                        ? ColoredBox(
+                            color: colors.primaryContainer,
+                            child: Icon(
+                              Icons.fitness_center_rounded,
+                              color: colors.primary,
+                            ),
+                          )
+                        : Image.network(
+                            exerciseImageUrl(ex.id, ex.imageUrl ?? ''),
+                            fit: BoxFit.cover,
+                            errorBuilder: (_, _, _) => ColoredBox(
+                              color: colors.primaryContainer,
+                              child: Icon(
+                                Icons.fitness_center_rounded,
+                                color: colors.primary,
+                              ),
+                            ),
+                          ),
                   ),
                 ),
-                const SizedBox(width: 10),
+                const SizedBox(width: 12),
                 Expanded(
-                  child: Text(
-                    ex?.name ?? item.exerciseId,
-                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '${i + 1}. ${ex?.name ?? item.exerciseId}',
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w900,
+                          fontSize: 16,
+                        ),
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        '${ex?.muscleGroup ?? 'General'} · ${ex?.equipment ?? ''}',
+                        style: TextStyle(
+                          color: colors.onSurfaceVariant,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ],
                   ),
+                ),
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    IconButton(
+                      visualDensity: VisualDensity.compact,
+                      onPressed: i == 0
+                          ? null
+                          : () => setState(() {
+                              final a = _items.removeAt(i);
+                              _items.insert(i - 1, a);
+                            }),
+                      icon: const Icon(Icons.keyboard_arrow_up_rounded),
+                    ),
+                    IconButton(
+                      visualDensity: VisualDensity.compact,
+                      onPressed: i == _items.length - 1
+                          ? null
+                          : () => setState(() {
+                              final a = _items.removeAt(i);
+                              _items.insert(i + 1, a);
+                            }),
+                      icon: const Icon(Icons.keyboard_arrow_down_rounded),
+                    ),
+                  ],
                 ),
                 IconButton(
                   onPressed: () => setState(() => _items.removeAt(i)),
-                  icon: const Icon(Icons.delete_outline),
+                  icon: const Icon(Icons.delete_outline_rounded),
+                  color: colors.error,
                 ),
               ],
             ),
+            const SizedBox(height: 12),
             Row(
               children: [
                 Expanded(
-                  child: _numField(
+                  child: _stepper(
                     'Series',
                     item.sets,
+                    1,
                     (v) => setState(() => _items[i] = item.copyWith(sets: v)),
                   ),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: _numField(
+                  child: _stepper(
                     'Reps',
                     item.reps,
+                    1,
                     (v) => setState(() => _items[i] = item.copyWith(reps: v)),
                   ),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: _numField(
-                    'Descanso(s)',
+                  child: _stepper(
+                    'Descanso',
                     item.restSeconds,
+                    0,
                     (v) => setState(
                       () => _items[i] = item.copyWith(restSeconds: v),
                     ),
+                    suffix: 's',
                   ),
                 ),
               ],
@@ -379,12 +482,54 @@ class _RoutineBuilderScreenState extends ConsumerState<RoutineBuilderScreen> {
     );
   }
 
-  Widget _numField(String label, int value, ValueChanged<int> onChanged) {
-    return TextFormField(
-      initialValue: value.toString(),
-      keyboardType: TextInputType.number,
-      decoration: InputDecoration(labelText: label, isDense: true),
-      onChanged: (v) => onChanged(int.tryParse(v) ?? value),
+  Widget _stepper(
+    String label,
+    int value,
+    int min,
+    ValueChanged<int> onChanged, {
+    String suffix = '',
+  }) {
+    final colors = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 2),
+      decoration: BoxDecoration(
+        color: colors.surfaceContainerHighest.withValues(alpha: .4),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Column(
+        children: [
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 11,
+              fontWeight: FontWeight.w800,
+              color: colors.onSurfaceVariant,
+            ),
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              IconButton(
+                visualDensity: VisualDensity.compact,
+                onPressed: value > min ? () => onChanged(value - 1) : null,
+                icon: const Icon(Icons.remove_circle_outline_rounded, size: 20),
+              ),
+              Text(
+                suffix.isEmpty ? '$value' : '$value$suffix',
+                style: const TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+              IconButton(
+                visualDensity: VisualDensity.compact,
+                onPressed: () => onChanged(value + 1),
+                icon: const Icon(Icons.add_circle_outline_rounded, size: 20),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }
@@ -398,6 +543,7 @@ class _ExercisePickerSheet extends StatefulWidget {
 
 class _ExercisePickerSheetState extends State<_ExercisePickerSheet> {
   final _searchController = TextEditingController();
+  String _muscle = 'Todos';
 
   @override
   void dispose() {
@@ -411,10 +557,11 @@ class _ExercisePickerSheetState extends State<_ExercisePickerSheet> {
     final filtered = kExerciseSeed
         .where(
           (exercise) =>
-              query.isEmpty ||
-              exercise.name.toLowerCase().contains(query) ||
-              exercise.muscleGroup.toLowerCase().contains(query) ||
-              exercise.equipment.toLowerCase().contains(query),
+              (_muscle == 'Todos' || exercise.muscleGroup == _muscle) &&
+              (query.isEmpty ||
+                  exercise.name.toLowerCase().contains(query) ||
+                  exercise.muscleGroup.toLowerCase().contains(query) ||
+                  exercise.equipment.toLowerCase().contains(query)),
         )
         .toList();
     return SafeArea(
@@ -436,7 +583,7 @@ class _ExercisePickerSheetState extends State<_ExercisePickerSheet> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    '${kExerciseSeed.length} movimientos para armar tu sesi?n',
+                    '${kExerciseSeed.length} movimientos para armar tu sesión',
                   ),
                   const SizedBox(height: 14),
                   TextField(
@@ -444,7 +591,7 @@ class _ExercisePickerSheetState extends State<_ExercisePickerSheet> {
                     autofocus: true,
                     onChanged: (_) => setState(() {}),
                     decoration: InputDecoration(
-                      hintText: 'Buscar ejercicio, m?sculo o equipo',
+                      hintText: 'Buscar ejercicio, músculo o equipo',
                       prefixIcon: const Icon(Icons.search_rounded),
                       suffixIcon: _searchController.text.isEmpty
                           ? null
@@ -460,11 +607,31 @@ class _ExercisePickerSheetState extends State<_ExercisePickerSheet> {
                 ],
               ),
             ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final m in const [
+                    'Todos',
+                    'Pecho',
+                    'Espalda',
+                    'Piernas',
+                    'Hombros',
+                    'Brazos',
+                    'Abdomen',
+                    'Cardio',
+                  ])
+                    _muscleTile(context, m),
+                ],
+              ),
+            ),
             Expanded(
               child: filtered.isEmpty
                   ? const Center(
                       child: Text(
-                        'No encontramos ejercicios con esa b?squeda.',
+                        'No encontramos ejercicios con esa búsqueda.',
                       ),
                     )
                   : ListView.separated(
@@ -474,28 +641,71 @@ class _ExercisePickerSheetState extends State<_ExercisePickerSheet> {
                       itemBuilder: (context, index) {
                         final exercise = filtered[index];
                         final colors = Theme.of(context).colorScheme;
-                        return ListTile(
+                        return Card(
+                          margin: const EdgeInsets.only(bottom: 8),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(16),
                           ),
-                          leading: CircleAvatar(
-                            backgroundColor: colors.primaryContainer,
-                            child: Icon(
-                              Icons.fitness_center_rounded,
-                              color: colors.primary,
+                          clipBehavior: Clip.antiAlias,
+                          child: InkWell(
+                            onTap: () => Navigator.pop(context, exercise.id),
+                            child: Padding(
+                              padding: const EdgeInsets.all(10),
+                              child: Row(
+                                children: [
+                                  ClipRRect(
+                                    borderRadius: BorderRadius.circular(12),
+                                    child: SizedBox(
+                                      width: 66,
+                                      height: 66,
+                                      child: Image.network(
+                                        exerciseImageUrl(
+                                          exercise.id,
+                                          exercise.imageUrl ?? '',
+                                        ),
+                                        fit: BoxFit.cover,
+                                        errorBuilder: (_, _, _) => ColoredBox(
+                                          color: colors.primaryContainer,
+                                          child: Icon(
+                                            Icons.fitness_center_rounded,
+                                            color: colors.primary,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 12),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          exercise.name,
+                                          style: const TextStyle(
+                                            fontWeight: FontWeight.w800,
+                                            fontSize: 15,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 3),
+                                        Text(
+                                          '${exercise.muscleGroup} · ${exercise.equipment}',
+                                          style: TextStyle(
+                                            color: colors.onSurfaceVariant,
+                                            fontSize: 12,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  Icon(
+                                    Icons.add_circle_rounded,
+                                    color: colors.primary,
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
-                          title: Text(
-                            exercise.name,
-                            style: const TextStyle(fontWeight: FontWeight.w800),
-                          ),
-                          subtitle: Text(
-                            '${exercise.muscleGroup} ? ${exercise.equipment}',
-                          ),
-                          trailing: const Icon(
-                            Icons.add_circle_outline_rounded,
-                          ),
-                          onTap: () => Navigator.pop(context, exercise.id),
                         );
                       },
                     ),
@@ -505,4 +715,60 @@ class _ExercisePickerSheetState extends State<_ExercisePickerSheet> {
       ),
     );
   }
+
+  Widget _muscleTile(BuildContext context, String muscle) {
+    final colors = Theme.of(context).colorScheme;
+    final selected = muscle == _muscle;
+    return InkWell(
+      onTap: () => setState(() => _muscle = muscle),
+      borderRadius: BorderRadius.circular(14),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 160),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+        decoration: BoxDecoration(
+          color: selected
+              ? colors.primary
+              : colors.surfaceContainerHighest.withValues(alpha: .45),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(
+            color: selected ? colors.primary : colors.outlineVariant,
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              _muscleIcon(muscle),
+              size: 18,
+              color: selected ? colors.onPrimary : colors.primary,
+            ),
+            const SizedBox(width: 7),
+            Text(
+              muscle,
+              style: TextStyle(
+                fontWeight: FontWeight.w800,
+                fontSize: 13,
+                color: selected ? colors.onPrimary : colors.onSurface,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  IconData _muscleIcon(String muscle) => switch (muscle) {
+    'Todos' => Icons.grid_view_rounded,
+    'Pecho' => Icons.fitness_center_rounded,
+    'Espalda' => Icons.accessibility_new_rounded,
+    'Hombros' || 'Bíceps' || 'Tríceps' || 'Brazos' => Icons.front_hand_rounded,
+    'Abdomen' || 'Oblicuos' || 'Zona lumbar' => Icons.grid_3x3_rounded,
+    'Cuádriceps' ||
+    'Isquiotibiales' ||
+    'Glúteos' ||
+    'Pantorrillas' ||
+    'Piernas' => Icons.directions_run_rounded,
+    'Cardio' => Icons.favorite_rounded,
+    _ => Icons.self_improvement_rounded,
+  };
 }

@@ -90,6 +90,8 @@ class ProfileScreen extends ConsumerWidget {
                                   profile.name.trim().isEmpty
                                       ? 'Mi perfil VYRO'
                                       : profile.name.trim(),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
                                     fontSize: VyroDesign.textHeadline,
                                     fontWeight: FontWeight.w900,
@@ -99,6 +101,8 @@ class ProfileScreen extends ConsumerWidget {
                                 const SizedBox(height: VyroDesign.spaceS),
                                 Text(
                                   '${profile.goal} • ${profile.level} • ${profile.daysPerWeek} días/sem',
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
                                     fontSize: VyroDesign.textBody,
                                     color: VyroDesign.vyroWhite,

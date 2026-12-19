@@ -176,9 +176,7 @@ class VyroButton extends StatelessWidget {
             backgroundColor: bgColor,
             foregroundColor: fgColor,
             side: BorderSide(color: borderColor),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(VyroDesign.radiusMd),
-            ),
+            shape: const StadiumBorder(),
             elevation: style == VyroButtonStyle.primary ? 1 : 0,
             shadowColor: colors.primary.withValues(alpha: 0.28),
             overlayColor: fgColor.withValues(alpha: 0.1),
@@ -262,27 +260,41 @@ class VyroChip extends StatelessWidget {
   final IconData? icon;
   final Color? color;
 
+  static IconData? _iconFor(String l) => switch (l.toLowerCase()) {
+    'pecho' => Icons.fitness_center_rounded,
+    'espalda' => Icons.rowing_rounded,
+    'piernas' => Icons.directions_run_rounded,
+    'hombros' => Icons.accessibility_new_rounded,
+    'brazos' || 'bíceps' || 'tríceps' => Icons.sports_gymnastics_rounded,
+    'abdomen' || 'core' => Icons.self_improvement_rounded,
+    'glúteos' => Icons.airline_seat_legroom_extra_rounded,
+    'cardio' => Icons.favorite_rounded,
+    'todos' => Icons.apps_rounded,
+    _ => null,
+  };
+
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final active = color ?? colors.primary;
     return FilterChip(
+      showCheckmark: false,
       selected: selected,
       onSelected: onSelected,
       label: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (icon != null) ...[
+          if ((icon ?? _iconFor(label)) != null) ...[
             Icon(
-              icon,
-              size: 16,
+              icon ?? _iconFor(label),
+              size: 20,
               color: selected ? colors.onPrimary : colors.onSurfaceVariant,
             ),
             const SizedBox(width: VyroDesign.spaceS),
           ],
           Text(
             label,
-            style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
           ),
         ],
       ),
@@ -300,8 +312,8 @@ class VyroChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(VyroDesign.radiusFull),
       ),
       padding: const EdgeInsets.symmetric(
-        horizontal: VyroDesign.spaceM,
-        vertical: VyroDesign.spaceS,
+        horizontal: VyroDesign.spaceL,
+        vertical: VyroDesign.spaceM,
       ),
     );
   }

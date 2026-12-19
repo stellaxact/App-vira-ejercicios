@@ -46,8 +46,7 @@ final streakProvider = Provider<int>((ref) {
   String key(DateTime d) => '${d.year}-${d.month}-${d.day}';
   final now = DateTime.now();
   final last = store.readString(LocalStore.kLastActiveDate);
-  if (last != key(now) &&
-      last != key(now.subtract(const Duration(days: 1)))) {
+  if (last != key(now) && last != key(now.subtract(const Duration(days: 1)))) {
     return 0;
   }
   return store.readInt(LocalStore.kStreak, 0);

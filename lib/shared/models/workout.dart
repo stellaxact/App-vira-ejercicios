@@ -121,23 +121,27 @@ class WorkoutSetLog {
     required this.setNumber,
     required this.reps,
     this.weightKg,
+    this.durationSeconds,
     this.completed = true,
   });
   final int setNumber;
   final int reps;
   final double? weightKg;
+  final int? durationSeconds;
   final bool completed;
 
   Map<String, dynamic> toMap() => {
     'setNumber': setNumber,
     'reps': reps,
     'weightKg': weightKg,
+    'durationSeconds': durationSeconds,
     'completed': completed,
   };
   factory WorkoutSetLog.fromMap(Map<String, dynamic> map) => WorkoutSetLog(
     setNumber: (map['setNumber'] as num?)?.toInt() ?? 1,
     reps: (map['reps'] as num?)?.toInt() ?? 0,
     weightKg: (map['weightKg'] as num?)?.toDouble(),
+    durationSeconds: (map['durationSeconds'] as num?)?.toInt(),
     completed: map['completed'] as bool? ?? true,
   );
 }

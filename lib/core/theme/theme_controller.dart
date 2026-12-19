@@ -17,7 +17,7 @@ class ThemeModeController extends Notifier<ThemeMode> {
       'light' => ThemeMode.light,
       'dark' => ThemeMode.dark,
       'system' => ThemeMode.system,
-      _ => ThemeMode.dark,
+      _ => ThemeMode.light,
     };
   }
 
@@ -42,7 +42,7 @@ class AccentColorController extends Notifier<Color> {
   Color build() {
     final prefs = ref.watch(sharedPreferencesProvider);
     final value = prefs.getInt(AppConstants.prefAccentColor);
-    if (value == null) return const Color(0xFF35D39A);
+    if (value == null) return const Color(0xFF1F6FF0);
     return Color(value);
   }
 
@@ -53,7 +53,7 @@ class AccentColorController extends Notifier<Color> {
   }
 
   Future<void> reset() async {
-    state = const Color(0xFF35D39A);
+    state = const Color(0xFF1F6FF0);
     final prefs = ref.read(sharedPreferencesProvider);
     await prefs.remove(AppConstants.prefAccentColor);
   }

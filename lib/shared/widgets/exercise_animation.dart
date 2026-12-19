@@ -1,49 +1,84 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'exercise_media.dart';
+import 'movement_demo.dart';
 
 /// Animación corta de un ejercicio: alterna la posición inicial y la final.
 /// Imágenes de free-exercise-db (dominio público, Unlicense).
 class ExerciseAnimation extends StatefulWidget {
-  const ExerciseAnimation({super.key, required this.exerciseId});
+  const ExerciseAnimation({
+    super.key,
+    required this.exerciseId,
+    this.imageUrl,
+  });
 
   final String exerciseId;
+
+  /// Foto real del ejercicio. Se usa antes que la demostración esquemática.
+  final String? imageUrl;
 
   @override
   State<ExerciseAnimation> createState() => _ExerciseAnimationState();
 }
 
 class _ExerciseAnimationState extends State<ExerciseAnimation> {
-  late final Timer _timer;
+  Timer? _timer;
   int _frame = 0;
 
   @override
   void initState() {
     super.initState();
-    _timer = Timer.periodic(
-      const Duration(milliseconds: 800),
-      (_) => setState(() => _frame = 1 - _frame),
-    );
+    if ((widget.imageUrl == null || widget.imageUrl!.isEmpty) &&
+        !kExerciseSlugs.containsKey(widget.exerciseId) &&
+        _names.containsKey(widget.exerciseId)) {
+      _timer = Timer.periodic(const Duration(milliseconds: 800), (_) {
+        if (mounted) setState(() => _frame = 1 - _frame);
+      });
+    }
   }
 
   @override
   void dispose() {
-    _timer.cancel();
+    _timer?.cancel();
     super.dispose();
   }
 
-  Widget _photo(String name, int frame) => Image.network(
-    'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/$name/$frame.jpg',
-    key: ValueKey('$name$frame'),
+  Widget _photo(String url, Object key) => Image.network(
+    url,
+    key: ValueKey(key),
     fit: BoxFit.cover,
-    errorBuilder: (_, _, _) =>
-        const Icon(Icons.fitness_center, size: 56, color: Colors.black26),
+    errorBuilder: (_, _, _) => _localDemo(),
   );
+
+  Widget _localDemo() => MovementDemo.supports(widget.exerciseId)
+      ? MovementDemo(exerciseId: widget.exerciseId)
+      : const Center(
+          child: Icon(
+            Icons.fitness_center,
+            size: 56,
+            color: Colors.black26,
+          ),
+        );
 
   @override
   Widget build(BuildContext context) {
+    final slug = kExerciseSlugs[widget.exerciseId];
+    if (slug != null) {
+      return ExerciseVideo(slug: slug, posterUrl: widget.imageUrl);
+    }
     final name = _names[widget.exerciseId];
-    if (name == null) return const SizedBox.shrink();
+    if (name != null) return _photos(name);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: _localDemo(),
+    );
+  }
+
+  Widget _photos(String name) {
+    const base =
+        'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises';
+    final url = widget.imageUrl;
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
       child: ClipRRect(
@@ -52,17 +87,15 @@ class _ExerciseAnimationState extends State<ExerciseAnimation> {
           height: 220,
           width: double.infinity,
           color: Colors.white,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              _photo(name, 0),
-              AnimatedOpacity(
-                opacity: _frame.toDouble(),
-                duration: const Duration(milliseconds: 350),
-                child: _photo(name, 1),
-              ),
-            ],
-          ),
+          child: url != null && url.isNotEmpty
+              ? _photo(url, 'seed')
+              : AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 350),
+                  child: _photo(
+                    '$base/$name/$_frame.jpg',
+                    '$name$_frame',
+                  ),
+                ),
         ),
       ),
     );

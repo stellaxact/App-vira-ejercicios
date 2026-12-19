@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/exercise_media.dart';
 import '../../../shared/widgets/exercise_animation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -33,9 +34,11 @@ class ExerciseDetailScreen extends ConsumerWidget {
               background: Stack(
                 children: [
                   VyroNetworkImage(
-                    url:
-                        exercise.imageUrl ??
-                        _fallbackImageForMuscle(exercise.muscleGroup),
+                    url: exerciseImageUrl(
+                      exercise.id,
+                      exercise.imageUrl ??
+                          _fallbackImageForMuscle(exercise.muscleGroup),
+                    ),
                     fallbackIcon: Icons.fitness_center,
                     height: 320,
                     borderRadius: 0,
@@ -155,7 +158,15 @@ class ExerciseDetailScreen extends ConsumerWidget {
               children: [
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-                  child: ExerciseAnimation(exerciseId: exercise.id),
+                  child: kExerciseSlugs.containsKey(exercise.id)
+                      ? ExerciseVideo(
+                            slug: kExerciseSlugs[exercise.id]!,
+                            posterUrl: exercise.imageUrl,
+                          )
+                      : ExerciseAnimation(
+                            exerciseId: exercise.id,
+                            imageUrl: exercise.imageUrl,
+                          ),
                 ),
                 // Músculos secundarios
                 VyroSectionHeader(

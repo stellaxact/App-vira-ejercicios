@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/exercise_media.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/design_system.dart';
@@ -21,6 +22,17 @@ class RoutineDetailScreen extends ConsumerWidget {
       return null;
     }
   }
+
+  int get _totalSets =>
+      routine.exercises.fold(0, (a, e) => a + e.sets);
+
+  int get _estimatedSeconds => routine.exercises.fold<int>(
+        0,
+        (total, e) =>
+            total +
+            e.sets *
+                ((e.durationSeconds ?? e.reps * 3) + e.restSeconds),
+      );
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -50,28 +62,19 @@ class RoutineDetailScreen extends ConsumerWidget {
               ),
             ],
           ),
-          child: Row(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Expanded(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      '¿Listo para empezar?',
-                      style: TextStyle(fontWeight: FontWeight.w900),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      '${routine.exercises.length} ejercicios · ${routine.durationMinutes} min',
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: colors.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
+              Text(
+                '${routine.durationMinutes} min · ${routine.exercises.length} ejercicios · $_totalSets series',
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: colors.onSurfaceVariant,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(height: 10),
               FilledButton.icon(
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
@@ -79,10 +82,15 @@ class RoutineDetailScreen extends ConsumerWidget {
                   ),
                 ),
                 icon: const Icon(Icons.play_arrow_rounded),
-                label: const Text('Empezar'),
+                label: const Text('INICIO'),
                 style: FilledButton.styleFrom(
-                  minimumSize: const Size(150, 54),
-                  textStyle: const TextStyle(fontWeight: FontWeight.w900),
+                  minimumSize: const Size.fromHeight(58),
+                  shape: const StadiumBorder(),
+                  textStyle: const TextStyle(
+                    fontWeight: FontWeight.w900,
+                    fontSize: 18,
+                    letterSpacing: 1.4,
+                  ),
                 ),
               ),
             ],
@@ -192,12 +200,23 @@ class RoutineDetailScreen extends ConsumerWidget {
                         ),
                         const SizedBox(height: VyroDesign.spaceL),
                         Text(
-                          routine.name,
+                          'DÍA 1',
+                          style: TextStyle(
+                            color: colors.primary.withValues(alpha: .9),
+                            fontSize: VyroDesign.textSmall,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: 1.6,
+                          ),
+                        ),
+                        const SizedBox(height: VyroDesign.spaceS),
+                        Text(
+                          routine.name.toUpperCase(),
                           style: const TextStyle(
-                            fontSize: VyroDesign.textHero,
+                            fontSize: VyroDesign.textHeadline,
                             fontWeight: FontWeight.w900,
                             color: VyroDesign.vyroWhite,
                             height: 1.05,
+                            letterSpacing: .4,
                           ),
                         ),
                         const SizedBox(height: VyroDesign.spaceS),
@@ -229,43 +248,39 @@ class RoutineDetailScreen extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'Acerca de esta rutina',
-                    style: context.titleMedium.copyWith(
-                      fontWeight: FontWeight.w800,
-                      color: colors.onSurface,
-                    ),
-                  ),
-                  const SizedBox(height: VyroDesign.spaceM),
-                  VyroCard(
-                    padding: const EdgeInsets.all(VyroDesign.spaceL),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: VyroMetricPill(
-                            label: 'Ejercicios',
-                            value: '${routine.exercises.length}',
-                            icon: Icons.fitness_center_rounded,
-                          ),
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.access_time_rounded,
+                        size: 18,
+                        color: colors.primary,
+                      ),
+                      const SizedBox(width: VyroDesign.spaceS),
+                      Text(
+                        '${routine.durationMinutes} min',
+                        style: const TextStyle(fontWeight: FontWeight.w900),
+                      ),
+                      const SizedBox(width: VyroDesign.spaceL),
+                      Icon(
+                        Icons.fitness_center_rounded,
+                        size: 18,
+                        color: colors.primary,
+                      ),
+                      const SizedBox(width: VyroDesign.spaceS),
+                      Text(
+                        '${routine.exercises.length} ejercicios',
+                        style: const TextStyle(fontWeight: FontWeight.w900),
+                      ),
+                      const Spacer(),
+                      Text(
+                        routine.goal.toUpperCase(),
+                        style: TextStyle(
+                          color: colors.onSurfaceVariant,
+                          fontSize: VyroDesign.textSmall,
+                          fontWeight: FontWeight.w800,
                         ),
-                        const SizedBox(width: VyroDesign.spaceM),
-                        Expanded(
-                          child: VyroMetricPill(
-                            label: 'Duración',
-                            value: '${routine.durationMinutes} min',
-                            icon: Icons.timer_rounded,
-                          ),
-                        ),
-                        const SizedBox(width: VyroDesign.spaceM),
-                        Expanded(
-                          child: VyroMetricPill(
-                            label: 'Objetivo',
-                            value: routine.goal,
-                            icon: Icons.flag_rounded,
-                          ),
-                        ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                   const SizedBox(height: VyroDesign.spaceL),
                   Text(
@@ -294,6 +309,24 @@ class RoutineDetailScreen extends ConsumerWidget {
               ),
             ),
           ),
+
+          // vista previa del primer ejercicio y del tiempo real de la sesión
+          if (routine.exercises.isNotEmpty)
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: VyroDesign.spaceL,
+                ),
+                child: _StartPreview(
+                  exercise: _find(routine.exercises.first.exerciseId),
+                  fallbackName: routine.exercises.first.exerciseId,
+                  sets: _totalSets,
+                  seconds: _estimatedSeconds,
+                  exerciseCount: routine.exercises.length,
+                ),
+              ),
+            ),
+          const SliverPadding(padding: EdgeInsets.only(top: VyroDesign.spaceL)),
 
           // Lista de ejercicios con "Qué sigue"
           SliverToBoxAdapter(
@@ -356,7 +389,7 @@ class RoutineDetailScreen extends ConsumerWidget {
   }
 }
 
-/// Tarjeta de ejercicio dentro de la rutina con "qué sigue"
+/// Vista previa de cada movimiento antes de empezar.
 class _RoutineExerciseTile extends StatelessWidget {
   const _RoutineExerciseTile({
     required this.index,
@@ -374,163 +407,197 @@ class _RoutineExerciseTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-
+    final colors = Theme.of(context).colorScheme;
+    final model = exerciseModel;
+    final target = exercise.durationSeconds != null
+        ? '${exercise.durationSeconds} s'
+        : '×${exercise.reps}';
     return Card(
-      margin: const EdgeInsets.only(bottom: VyroDesign.spaceM),
-      elevation: 0,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(VyroDesign.radiusLg),
-        side: BorderSide(color: colors.outlineVariant.withValues(alpha: 0.2)),
-      ),
+      margin: const EdgeInsets.only(bottom: 8),
       child: InkWell(
-        borderRadius: BorderRadius.circular(VyroDesign.radiusLg),
+        borderRadius: BorderRadius.circular(18),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(VyroDesign.spaceL),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          child: Row(
             children: [
-              Row(
-                children: [
-                  Container(
-                    width: 36,
-                    height: 36,
-                    decoration: BoxDecoration(
-                      color: colors.primaryContainer.withValues(alpha: 0.4),
-                      borderRadius: BorderRadius.circular(VyroDesign.radiusMd),
-                    ),
-                    child: Center(
-                      child: Text(
-                        '$index',
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w900,
-                          fontSize: 16,
-                          color: Colors.black87,
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: VyroDesign.spaceM),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          exerciseModel?.name ?? exercise.exerciseId,
-                          style: const TextStyle(
-                            fontWeight: FontWeight.w800,
-                            fontSize: VyroDesign.textLarge,
-                          ),
-                        ),
-                        const SizedBox(height: VyroDesign.spaceXs),
-                        Text(
-                          '${exercise.sets} series x ${exercise.reps > 0 ? '${exercise.reps} reps' : '${exercise.durationSeconds ?? 30}s'}',
-                          style: context.bodySmall.copyWith(
-                            color: colors.onSurfaceVariant,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  if (!isLast)
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: VyroDesign.spaceM,
-                        vertical: VyroDesign.spaceS,
-                      ),
-                      decoration: BoxDecoration(
-                        color: colors.primary.withValues(alpha: 0.1),
-                        borderRadius: BorderRadius.circular(
-                          VyroDesign.radiusFull,
-                        ),
-                      ),
-                      child: const Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            Icons.arrow_forward_ios_rounded,
-                            size: 12,
-                            color: Colors.black87,
-                          ),
-                          SizedBox(width: VyroDesign.spaceS),
-                          Text(
-                            'Siguiente',
-                            style: TextStyle(
-                              fontSize: VyroDesign.textCaption,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                ],
-              ),
-              const SizedBox(height: VyroDesign.spaceM),
-              Row(
-                children: [
-                  Expanded(
-                    child: VyroMetricPill(
-                      label: 'Descanso',
-                      value: '${exercise.restSeconds}s',
-                      icon: Icons.timer_rounded,
-                    ),
-                  ),
-                  const SizedBox(width: VyroDesign.spaceM),
-                  Expanded(
-                    child: VyroMetricPill(
-                      label: 'Peso',
-                      value: exercise.weightKg != null
-                          ? '${exercise.weightKg} kg'
-                          : 'Sin peso',
-                      icon: Icons.monitor_weight_rounded,
-                    ),
-                  ),
-                ],
-              ),
-              if (exerciseModel != null) ...[
-                const SizedBox(height: VyroDesign.spaceM),
-                Container(
-                  width: double.infinity,
-                  height: 110,
-                  decoration: BoxDecoration(
-                    color: colors.surfaceContainerHighest.withValues(
-                      alpha: 0.3,
-                    ),
-                    borderRadius: BorderRadius.circular(VyroDesign.radiusLg),
-                  ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(VyroDesign.radiusLg),
-                    child: Stack(
-                      fit: StackFit.expand,
-                      children: [
-                        VyroNetworkImage(
-                          url: exerciseModel!.imageUrl ?? '',
-                          fallbackIcon: Icons.fitness_center,
-                          height: 110,
-                          borderRadius: 0,
-                        ),
-                        Positioned(
-                          left: VyroDesign.spaceM,
-                          bottom: VyroDesign.spaceM,
-                          child: Text(
-                            exerciseModel!.muscleGroup,
-                            style: const TextStyle(
-                              color: VyroDesign.vyroWhite,
-                              fontWeight: FontWeight.w800,
-                              fontSize: 12,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
+              SizedBox(
+                width: 24,
+                child: Text(
+                  '$index',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: colors.primary,
+                    fontWeight: FontWeight.w900,
                   ),
                 ),
-              ],
+              ),
+              const SizedBox(width: 8),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(14),
+                child: SizedBox(
+                  width: 86,
+                  height: 72,
+                  child: model == null
+                      ? Icon(
+                          Icons.fitness_center_rounded,
+                          color: colors.primary,
+                        )
+                      : Image.network(
+                          exerciseImageUrl(model.id, model.imageUrl ?? ''),
+                          fit: BoxFit.contain,
+                          errorBuilder: (_, _, _) => ColoredBox(
+                            color: colors.primaryContainer,
+                            child: Icon(
+                              Icons.fitness_center_rounded,
+                              color: colors.primary,
+                            ),
+                          ),
+                        ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      model?.name ?? exercise.exerciseId,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 16,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      '${exercise.sets} series · ${exercise.restSeconds} s descanso',
+                      style: TextStyle(
+                        color: colors.onSurfaceVariant,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 10),
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    target,
+                    style: TextStyle(
+                      color: colors.primary,
+                      fontWeight: FontWeight.w900,
+                      fontSize: 16,
+                    ),
+                  ),
+                  Text(
+                    '${exercise.sets} series',
+                    style: TextStyle(
+                      color: colors.onSurfaceVariant,
+                      fontSize: 11,
+                    ),
+                  ),
+                ],
+              ),
+              if (onTap != null)
+                Icon(
+                  Icons.chevron_right_rounded,
+                  color: colors.onSurfaceVariant,
+                ),
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Resumen visual antes de empezar: qué verás primero y cuánto durará.
+class _StartPreview extends StatelessWidget {
+  const _StartPreview({
+    required this.exercise,
+    required this.fallbackName,
+    required this.sets,
+    required this.seconds,
+    required this.exerciseCount,
+  });
+
+  final Exercise? exercise;
+  final String fallbackName;
+  final int sets;
+  final int seconds;
+  final int exerciseCount;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return VyroCard(
+      padding: const EdgeInsets.all(VyroDesign.spaceL),
+      child: Row(
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(VyroDesign.radiusMd),
+            child: SizedBox(
+              width: 76,
+              height: 76,
+              child: exercise == null
+                  ? ColoredBox(
+                      color: colors.primaryContainer,
+                      child: Icon(
+                        Icons.fitness_center_rounded,
+                        color: colors.primary,
+                      ),
+                    )
+                  : Image.network(
+                      exerciseImageUrl(exercise!.id, exercise!.imageUrl ?? ''),
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, _, _) => ColoredBox(
+                        color: colors.primaryContainer,
+                        child: Icon(
+                          Icons.fitness_center_rounded,
+                          color: colors.primary,
+                        ),
+                      ),
+                    ),
+            ),
+          ),
+          const SizedBox(width: VyroDesign.spaceM),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'PRIMER EJERCICIO',
+                  style: TextStyle(
+                    color: colors.primary,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: 1,
+                  ),
+                ),
+                const SizedBox(height: 5),
+                Text(
+                  exercise?.name ?? fallbackName,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w900,
+                    fontSize: 16,
+                  ),
+                ),
+                const SizedBox(height: 5),
+                Text(
+                  '$exerciseCount ejercicios · $sets series · ${(seconds / 60).round()} min aprox.',
+                  style: TextStyle(
+                    color: colors.onSurfaceVariant,
+                    fontSize: 12,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Icon(Icons.graphic_eq_rounded, color: colors.primary),
+        ],
       ),
     );
   }

@@ -151,6 +151,7 @@ class HomeScreen extends ConsumerWidget {
                         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: desktop ? 4 : 2,
                           childAspectRatio: desktop ? 1.45 : 2.35,
+                          mainAxisExtent: desktop ? null : 88,
                           crossAxisSpacing: VyroDesign.spaceM,
                           mainAxisSpacing: VyroDesign.spaceM,
                         ),
@@ -175,7 +176,7 @@ class HomeScreen extends ConsumerWidget {
                               color: colors.tertiary,
                             ),
                             VyroMetricPill(
-                              label: 'Entrenos esta semana',
+                              label: 'Esta semana',
                               value: '$workoutsThisWeek',
                               icon: Icons.fitness_center_rounded,
                               color: colors.primary,
@@ -316,7 +317,7 @@ class HomeScreen extends ConsumerWidget {
                         TodayCard(routine: recommendedRoutine),
                         const SizedBox(height: 24),
                         WeekPlanSection(
-                          done: sessions.length,
+                          sessions: sessions,
                           perWeek: weeklyGoal.toInt(),
                           first: recommendedRoutine,
                         ),
@@ -474,13 +475,13 @@ class HomeScreen extends ConsumerWidget {
                                     const SizedBox(height: VyroDesign.spaceL),
                                     FilledButton.icon(
                                       style: FilledButton.styleFrom(
-                                        minimumSize: const Size.fromHeight(52),
+                                        minimumSize: const Size.fromHeight(56),
                                         backgroundColor: Colors.white,
                                         foregroundColor: colors.primary,
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(
-                                            VyroDesign.radiusMd,
-                                          ),
+                                        shape: const StadiumBorder(),
+                                        textStyle: const TextStyle(
+                                          fontWeight: FontWeight.w900,
+                                          fontSize: 17,
                                         ),
                                       ),
                                       icon: const Icon(
@@ -550,7 +551,7 @@ class HomeScreen extends ConsumerWidget {
                     gridDelegate:
                         const SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 2,
-                          childAspectRatio: 1.18,
+                          mainAxisExtent: 190,
                           crossAxisSpacing: VyroDesign.spaceM,
                           mainAxisSpacing: VyroDesign.spaceM,
                         ),
@@ -575,11 +576,11 @@ class HomeScreen extends ConsumerWidget {
                           'subtitle': 'Estadísticas y evolución',
                           'icon': Icons.insights_rounded,
                           'color': Colors.blue,
-                          'route': '/profile',
+                          'route': '/progress',
                         },
                         {
                           'title': 'Comunidad',
-                          'subtitle': 'Comparte y conecta',
+                          'subtitle': 'Próximamente',
                           'icon': Icons.groups_rounded,
                           'color': Colors.pink,
                           'route': '/community',
@@ -611,6 +612,8 @@ class HomeScreen extends ConsumerWidget {
                             const Spacer(),
                             Text(
                               item['title'] as String,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
                               style: context.titleMedium.copyWith(
                                 color: colors.onSurface,
                               ),
@@ -618,6 +621,8 @@ class HomeScreen extends ConsumerWidget {
                             const SizedBox(height: VyroDesign.spaceXs),
                             Text(
                               item['subtitle'] as String,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
                               style: context.bodySmall.copyWith(
                                 color: colors.onSurfaceVariant,
                               ),

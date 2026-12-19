@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/register_screen.dart';
+import '../../features/community/presentation/community_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/nutrition/presentation/nutrition_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
@@ -63,6 +64,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         name: 'history',
         parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) => const HistoryScreen(),
+      ),
+      GoRoute(
+        path: '/community',
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => const CommunityScreen(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {

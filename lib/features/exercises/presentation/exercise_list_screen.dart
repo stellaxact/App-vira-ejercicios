@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/exercise_media.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/design_system.dart';
@@ -42,6 +43,7 @@ class ExerciseListScreen extends ConsumerStatefulWidget {
 }
 
 class _ExerciseListScreenState extends ConsumerState<ExerciseListScreen> {
+  final _searchController = TextEditingController();
   String _query = '';
   late String _muscle = widget.initialMuscle;
   String _equipment = 'Todos';
@@ -51,6 +53,8 @@ class _ExerciseListScreenState extends ConsumerState<ExerciseListScreen> {
     'Todos',
     'Pecho',
     'Espalda',
+    'Brazos',
+    'Piernas',
     'Hombros',
     'Bíceps',
     'Tríceps',
@@ -81,6 +85,30 @@ class _ExerciseListScreenState extends ConsumerState<ExerciseListScreen> {
   ];
 
   @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  bool _matchesMuscle(Exercise exercise) {
+    return switch (_muscle) {
+      'Todos' => true,
+      'Brazos' => const [
+        'Bíceps',
+        'Tríceps',
+        'Antebrazos',
+      ].contains(exercise.muscleGroup),
+      'Piernas' => const [
+        'Piernas',
+        'Cuádriceps',
+        'Isquiotibiales',
+        'Pantorrillas',
+      ].contains(exercise.muscleGroup),
+      _ => exercise.muscleGroup == _muscle,
+    };
+  }
+
+  @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
@@ -92,7 +120,7 @@ class _ExerciseListScreenState extends ConsumerState<ExerciseListScreen> {
           q.isEmpty ||
           e.name.toLowerCase().contains(q) ||
           e.muscleGroup.toLowerCase().contains(q);
-      final matchesMuscle = _muscle == 'Todos' || e.muscleGroup == _muscle;
+      final matchesMuscle = _matchesMuscle(e);
       final matchesEquip = _equipment == 'Todos' || e.equipment == _equipment;
       final matchesDiff = _difficulty == 'Todos' || e.difficulty == _difficulty;
       return matchesQuery && matchesMuscle && matchesEquip && matchesDiff;
@@ -128,6 +156,7 @@ class _ExerciseListScreenState extends ConsumerState<ExerciseListScreen> {
                   const SizedBox(width: VyroDesign.spaceM),
                   Expanded(
                     child: TextField(
+                      controller: _searchController,
                       decoration: const InputDecoration(
                         hintText: 'Buscar ejercicio...',
                         border: InputBorder.none,
@@ -215,6 +244,7 @@ class _ExerciseListScreenState extends ConsumerState<ExerciseListScreen> {
                     message: 'Prueba cambiar los filtros o la búsqueda.',
                     actionLabel: 'Limpiar filtros',
                     onAction: () => setState(() {
+                      _searchController.clear();
                       _query = '';
                       _muscle = 'Todos';
                       _equipment = 'Todos';
@@ -234,7 +264,10 @@ class _ExerciseListScreenState extends ConsumerState<ExerciseListScreen> {
                     itemBuilder: (context, i) {
                       final e = items[i];
                       final isFav = favs.contains(e.id);
-                      final imageUrl = _exerciseImageFor(e);
+                      final imageUrl = exerciseImageUrl(
+                        e.id,
+                        _exerciseImageFor(e),
+                      );
                       return VyroCard(
                         onTap: () => Navigator.of(context).push(
                           MaterialPageRoute<void>(

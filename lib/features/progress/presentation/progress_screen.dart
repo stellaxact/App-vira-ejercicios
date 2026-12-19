@@ -106,7 +106,7 @@ class ProgressScreen extends ConsumerWidget {
                               ),
                               const SizedBox(height: VyroDesign.spaceS),
                               Text(
-                                '$xp XP total • Racha: $streak d•as',
+                                '$xp XP total • Racha: $streak días',
                                 style: context.bodyLarge.copyWith(
                                   color: colors.onSurfaceVariant,
                                 ),
@@ -184,7 +184,7 @@ class ProgressScreen extends ConsumerWidget {
             sliver: SliverGrid(
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
-                childAspectRatio: 0.95,
+                mainAxisExtent: 88,
                 crossAxisSpacing: VyroDesign.spaceM,
                 mainAxisSpacing: VyroDesign.spaceM,
               ),
@@ -222,7 +222,7 @@ class ProgressScreen extends ConsumerWidget {
                   ),
                   VyroMetricPill(
                     label: 'Racha actual',
-                    value: '$streak d•as',
+                    value: '$streak días',
                     icon: Icons.local_fire_department_rounded,
                     color: Colors.orange,
                   ),
