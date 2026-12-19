@@ -497,8 +497,9 @@ class GuidedWorkoutView extends StatelessWidget {
                     ),
                   ),
                   if (!finished && !resting)
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 4,
                       children: [
                         TextButton.icon(
                           onPressed: canPrevious && !paused ? onPrevious : null,
