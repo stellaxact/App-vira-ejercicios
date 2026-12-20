@@ -5,7 +5,7 @@ import '../../../shared/models/workout.dart';
 import '../../exercises/data/exercise_seed.dart';
 import '../../exercises/presentation/exercise_list_screen.dart';
 import '../../workouts/data/routine_seed.dart';
-import '../../workouts/presentation/active_workout_screen.dart';
+import '../../workouts/presentation/live_workout_screen.dart';
 
 void _open(BuildContext context, Widget screen) =>
     Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => screen));
@@ -72,9 +72,9 @@ class TodayCard extends StatelessWidget {
                   const SizedBox(height: 12),
                   FilledButton.icon(
                     onPressed: () =>
-                        _open(context, ActiveWorkoutScreen(routine: routine)),
+                        _open(context, LiveWorkoutScreen(routine: routine)),
                     icon: const Icon(Icons.play_arrow_rounded),
-                    label: const Text('Empezar ahora'),
+                    label: const Text('Entrenar en vivo'),
                   ),
                 ],
               ),
@@ -187,7 +187,7 @@ class WeekPlanSection extends StatelessWidget {
         ),
         child: InkWell(
           borderRadius: radius,
-          onTap: () => _open(context, ActiveWorkoutScreen(routine: routine)),
+          onTap: () => _open(context, LiveWorkoutScreen(routine: routine)),
           child: SizedBox(
             width: 92,
             height: 106,

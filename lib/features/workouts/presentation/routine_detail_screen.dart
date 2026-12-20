@@ -9,7 +9,7 @@ import '../../../shared/widgets/vyro_components.dart';
 import '../../../shared/widgets/routine_artwork.dart';
 import '../../exercises/data/exercise_seed.dart';
 import '../../exercises/presentation/exercise_detail_screen.dart';
-import 'active_workout_screen.dart';
+import 'live_workout_screen.dart';
 
 class RoutineDetailScreen extends ConsumerWidget {
   const RoutineDetailScreen({super.key, required this.routine});
@@ -78,11 +78,11 @@ class RoutineDetailScreen extends ConsumerWidget {
               FilledButton.icon(
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
-                    builder: (_) => ActiveWorkoutScreen(routine: routine),
+                    builder: (_) => LiveWorkoutScreen(routine: routine),
                   ),
                 ),
                 icon: const Icon(Icons.play_arrow_rounded),
-                label: const Text('INICIO'),
+                label: const Text('INICIO EN VIVO'),
                 style: FilledButton.styleFrom(
                   minimumSize: const Size.fromHeight(58),
                   shape: const StadiumBorder(),
